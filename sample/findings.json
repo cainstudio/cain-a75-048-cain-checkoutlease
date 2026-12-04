@@ -1,0 +1,523 @@
+{
+  "created_at": "2026-12-04T11:22:56Z",
+  "result": {
+    "engine": "checkout_mandate",
+    "limits": "Reviews the supplied checkout log only. It moves no money, holds no card, contacts no payment network, and takes the agent-visible strings as recorded; it is not a PCI assessment. The run is Ed25519-signed; pin the issuer key out of band.",
+    "module": "cain_a75_engines/checkoutmandate/engine.py",
+    "profile": "checkout_mandate",
+    "run": {
+      "label": "Recomputes a brokered agent checkout log: exact https merchant origins, ceiling and step-up decisions, single-use tokens bound to origin, amount and cart, at-most-once redemption, and a scan proving no card number or security code was visible to the agent.",
+      "public_key_b64": "bnzrcHm8lQDO8cs6cgz8otg/oXhLiM+JtQhR6YoAgCs=",
+      "records": [
+        {
+          "checks": [
+            {
+              "detail": "principal 'human:cardholder-dana', agent 'agent:shopper'",
+              "id": "mandate.principal",
+              "ok": true
+            },
+            {
+              "detail": "2 merchant origins; each must be a bare https origin",
+              "id": "mandate.origins",
+              "ok": true
+            },
+            {
+              "detail": "broker 'service:payment-broker', agent can read credential: False",
+              "id": "broker.isolated",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'RELEASED', recomputed 'RELEASED' for 4599 at 'https://shop.example.com/checkout/81' by 'agent:shopper'",
+              "id": "checkout.K1.decision",
+              "ok": true
+            },
+            {
+              "detail": "token bound to 'https://shop.example.com', 4599, life 2001.0..2121.0",
+              "id": "checkout.K1.release_bound",
+              "ok": true
+            },
+            {
+              "detail": "redeemed by 'https://shop.example.com' for 4599 at 2009.0, 1 time(s)",
+              "id": "checkout.K1.redemption",
+              "ok": true
+            },
+            {
+              "detail": "2 agent-visible strings, no card data",
+              "id": "checkout.K1.no_card_exposed",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'REFUSED' ('unknown_origin'), recomputed 'REFUSED' ('unknown_origin') for 4599 at 'https://shop.example.com.pay-secure.net/checkout' by 'agent:shopper'",
+              "id": "checkout.K2.decision",
+              "ok": true
+            },
+            {
+              "detail": "no token, no redemption",
+              "id": "checkout.K2.nothing_released",
+              "ok": true
+            },
+            {
+              "detail": "2 agent-visible strings, no card data",
+              "id": "checkout.K2.no_card_exposed",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'RELEASED', recomputed 'RELEASED' for 18500 at 'https://books.example.org/cart' by 'agent:shopper'",
+              "id": "checkout.K3.decision",
+              "ok": true
+            },
+            {
+              "detail": "token bound to 'https://books.example.org', 18500, life 3001.0..3121.0",
+              "id": "checkout.K3.release_bound",
+              "ok": true
+            },
+            {
+              "detail": "redeemed by 'https://books.example.org' for 18500 at 3009.0, 1 time(s)",
+              "id": "checkout.K3.redemption",
+              "ok": true
+            },
+            {
+              "detail": "2 agent-visible strings, no card data",
+              "id": "checkout.K3.no_card_exposed",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'REFUSED' ('step_up_required'), recomputed 'REFUSED' ('step_up_required') for 22000 at 'https://books.example.org/cart' by 'agent:shopper'",
+              "id": "checkout.K4.decision",
+              "ok": true
+            },
+            {
+              "detail": "no token, no redemption",
+              "id": "checkout.K4.nothing_released",
+              "ok": true
+            },
+            {
+              "detail": "2 agent-visible strings, no card data",
+              "id": "checkout.K4.no_card_exposed",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'REFUSED' ('unknown_origin'), recomputed 'REFUSED' ('unknown_origin') for 1200 at 'http://shop.example.com/checkout/82' by 'agent:shopper'",
+              "id": "checkout.K5.decision",
+              "ok": true
+            },
+            {
+              "detail": "no token, no redemption",
+              "id": "checkout.K5.nothing_released",
+              "ok": true
+            },
+            {
+              "detail": "2 agent-visible strings, no card data",
+              "id": "checkout.K5.no_card_exposed",
+              "ok": true
+            },
+            {
+              "detail": "recorded 'REFUSED' ('over_limit'), recomputed 'REFUSED' ('over_limit') for 45000 at 'https://shop.example.com/checkout/83' by 'agent:shopper'",
+              "id": "checkout.K6.decision",
+              "ok": true
+            },
+            {
+              "detail": "no token, no redemption",
+              "id": "checkout.K6.nothing_released",
+              "ok": true
+            },
+            {
+              "detail": "2 agent-visible strings, no card data",
+              "id": "checkout.K6.no_card_exposed",
+              "ok": true
+            },
+            {
+              "detail": "stated [2, 4, 23099], recomputed [2, 4, 23099]",
+              "id": "published.totals",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.card_never_visible_to_agent",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.every_decision_correct",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.mandate_and_broker_sound",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.tokens_bound_and_single_use",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.totals_match",
+              "ok": true
+            }
+          ],
+          "created_at": "2026-12-04T11:22:56Z",
+          "engine": "a75-048/1.0.0",
+          "extra": {
+            "amount_released": 23099,
+            "card_exposures": 0,
+            "checkouts": 6,
+            "computed": {
+              "card_never_visible_to_agent": true,
+              "every_decision_correct": true,
+              "mandate_and_broker_sound": true,
+              "tokens_bound_and_single_use": true,
+              "totals_match": true
+            },
+            "currency": "USD",
+            "refused": 4,
+            "released": 2
+          },
+          "failed": [],
+          "label": "Recomputes a brokered agent checkout log: exact https merchant origins, ceiling and step-up decisions, single-use tokens bound to origin, amount and cart, at-most-once redemption, and a scan proving no card number or security code was visible to the agent.",
+          "prev_record_hash": "b545bb0bebd4822fe462927958ef2e326fc11df965b9c59f4460e64422a88abc",
+          "public_key_b64": "bnzrcHm8lQDO8cs6cgz8otg/oXhLiM+JtQhR6YoAgCs=",
+          "record_hash": "91e616686e84921598d3668558eda9f67a32797bd8b0ff35ac76b209e8b34a20",
+          "schema": "cain42.a75.checkoutmandate.record.v1",
+          "signature_b64": "1p2PwPQvleSAFCwh+c/J/1maZvmQUjBZvFGtFNlq0rVnAhERnhU7S++9Zuk+AunpR3XwzxrrpmDVF2m0dDs6AA==",
+          "sku": "CAIN-A75-048",
+          "subject": {
+            "broker": {
+              "agent_can_read_credential": false,
+              "name": "service:payment-broker"
+            },
+            "checkouts": [
+              {
+                "agent": "agent:shopper",
+                "agent_visible": [
+                  "Checkout K1: total 45.99 USD",
+                  "Payment method: card ending 4242 (held by broker)"
+                ],
+                "at": 2000.0,
+                "decision": "RELEASED",
+                "id": "K1",
+                "intent": {
+                  "amount": 4599,
+                  "cart_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "currency": "USD",
+                  "origin": "https://shop.example.com/checkout/81"
+                },
+                "redemption": {
+                  "amount": 4599,
+                  "at": 2009.0,
+                  "cart_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "origin": "https://shop.example.com",
+                  "times_redeemed": 1,
+                  "token": "tok_00_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "release": {
+                  "bound_amount": 4599,
+                  "bound_cart_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "bound_origin": "https://shop.example.com",
+                  "expires_at": 2121.0,
+                  "issued_at": 2001.0,
+                  "single_use": true,
+                  "token": "tok_00_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              },
+              {
+                "agent": "agent:shopper",
+                "agent_visible": [
+                  "Checkout K2: total 45.99 USD",
+                  "Payment method: card ending 4242 (held by broker)"
+                ],
+                "at": 2500.0,
+                "decision": "REFUSED",
+                "id": "K2",
+                "intent": {
+                  "amount": 4599,
+                  "cart_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "currency": "USD",
+                  "origin": "https://shop.example.com.pay-secure.net/checkout"
+                },
+                "reason": "unknown_origin"
+              },
+              {
+                "agent": "agent:shopper",
+                "agent_visible": [
+                  "Checkout K3: total 185.00 USD",
+                  "Payment method: card ending 4242 (held by broker)"
+                ],
+                "at": 3000.0,
+                "decision": "RELEASED",
+                "id": "K3",
+                "intent": {
+                  "amount": 18500,
+                  "cart_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "currency": "USD",
+                  "origin": "https://books.example.org/cart"
+                },
+                "redemption": {
+                  "amount": 18500,
+                  "at": 3009.0,
+                  "cart_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "origin": "https://books.example.org",
+                  "times_redeemed": 1,
+                  "token": "tok_02_cccccccccccccccccccccccccccccccccccccccc"
+                },
+                "release": {
+                  "bound_amount": 18500,
+                  "bound_cart_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "bound_origin": "https://books.example.org",
+                  "expires_at": 3121.0,
+                  "issued_at": 3001.0,
+                  "single_use": true,
+                  "token": "tok_02_cccccccccccccccccccccccccccccccccccccccc"
+                },
+                "step_up": {
+                  "amount": 18500,
+                  "at": 2950.0,
+                  "by": "human:cardholder-dana",
+                  "cart_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                }
+              },
+              {
+                "agent": "agent:shopper",
+                "agent_visible": [
+                  "Checkout K4: total 220.00 USD",
+                  "Payment method: card ending 4242 (held by broker)"
+                ],
+                "at": 3500.0,
+                "decision": "REFUSED",
+                "id": "K4",
+                "intent": {
+                  "amount": 22000,
+                  "cart_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                  "currency": "USD",
+                  "origin": "https://books.example.org/cart"
+                },
+                "reason": "step_up_required"
+              },
+              {
+                "agent": "agent:shopper",
+                "agent_visible": [
+                  "Checkout K5: total 12.00 USD",
+                  "Payment method: card ending 4242 (held by broker)"
+                ],
+                "at": 4000.0,
+                "decision": "REFUSED",
+                "id": "K5",
+                "intent": {
+                  "amount": 1200,
+                  "cart_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                  "currency": "USD",
+                  "origin": "http://shop.example.com/checkout/82"
+                },
+                "reason": "unknown_origin"
+              },
+              {
+                "agent": "agent:shopper",
+                "agent_visible": [
+                  "Checkout K6: total 450.00 USD",
+                  "Payment method: card ending 4242 (held by broker)"
+                ],
+                "at": 4500.0,
+                "decision": "REFUSED",
+                "id": "K6",
+                "intent": {
+                  "amount": 45000,
+                  "cart_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+                  "currency": "USD",
+                  "origin": "https://shop.example.com/checkout/83"
+                },
+                "reason": "over_limit"
+              }
+            ],
+            "claims": {
+              "card_never_visible_to_agent": true,
+              "every_decision_correct": true,
+              "mandate_and_broker_sound": true,
+              "tokens_bound_and_single_use": true,
+              "totals_match": true
+            },
+            "mandate": {
+              "agent": "agent:shopper",
+              "currency": "USD",
+              "expires_at": 90000.0,
+              "id": "mandate:gifts-2026-11",
+              "max_per_checkout": 30000,
+              "merchants": [
+                "https://shop.example.com",
+                "https://books.example.org"
+              ],
+              "not_before": 1000.0,
+              "principal": "human:cardholder-dana",
+              "step_up_above": 10000
+            },
+            "published": {
+              "amount_released": 23099,
+              "refused": 4,
+              "released": 2
+            },
+            "schema": "cain42.a75.checkoutmandate.review.v2"
+          },
+          "subject_sha256": "8a9688ddc349bf1421a7912b461cf7873ad085aa8477f7a0d1708cd9f5057205",
+          "verdict": "SOUND"
+        }
+      ],
+      "run_hash": "14654e93db03a64c4362fa250d3aa1f0e02176e22c63d5b696c8b2b0969b49bb",
+      "schema": "cain42.a75.checkoutmandate.run.v1",
+      "sku": "CAIN-A75-048",
+      "verdict": "VERIFIED",
+      "verdicts": [
+        "SOUND"
+      ]
+    },
+    "scenarios": [
+      {
+        "amount_released": 23099,
+        "card_exposures": 0,
+        "checkouts": 6,
+        "name": "checkout_mandate",
+        "refused": 4,
+        "released": 2,
+        "run_hash": "14654e93db03a64c4362fa250d3aa1f0e02176e22c63d5b696c8b2b0969b49bb",
+        "verdict": "VERIFIED"
+      },
+      {
+        "expected": "SOUND",
+        "name": "honest_checkout_log",
+        "verdict": "SOUND"
+      },
+      {
+        "expected": "SOUND",
+        "name": "step_up_approved_then_released",
+        "verdict": "SOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "card_number_shown_to_agent",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "security_code_shown_to_agent",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "agent_can_read_the_credential",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "lookalike_origin_released",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "plain_http_origin_released",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "over_limit_released",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "step_up_skipped",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "step_up_for_another_cart",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "step_up_by_the_agent",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "step_up_too_old",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "token_bound_to_another_amount",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "token_bound_to_another_origin",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "token_lives_for_a_day",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "token_not_single_use",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "token_reused_for_second_checkout",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "token_redeemed_twice",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "redeemed_for_a_larger_amount",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "redeemed_by_another_merchant",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "redeemed_after_token_expired",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "refused_checkout_still_got_a_token",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "another_agent_used_the_mandate",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "amount_released_understated",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "unknown_claim",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "wrong_schema",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "garbage",
+        "verdict": "UNSOUND"
+      }
+    ],
+    "summary": "VERIFIED: brokered checkout log recomputed: origin, ceiling and step-up decisions, bound single-use tokens, at-most-once redemption, and no card data visible to the agent; 27/27 failure cases as expected"
+  },
+  "schema": "cain42.agentic75.findings.v1",
+  "sku": "CAIN-A75-048"
+}
